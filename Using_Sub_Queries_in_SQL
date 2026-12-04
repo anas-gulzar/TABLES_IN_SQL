@@ -1,0 +1,24 @@
+CREATE DATABASE school;
+USE school;
+CREATE TABLE students (id INT PRIMARY KEY, name VARCHAR(50), marks INT);
+
+INSERT INTO
+  students
+VALUES
+  (101, "anas", 96),
+  (102, "amir", 93),
+  (103, "shadab", 85),
+  (104, "farman", 78);
+
+SELECT
+  name,
+  marks
+FROM
+  students
+WHERE
+  marks > (
+    SELECT
+      AVG(marks)
+    FROM
+      students
+  );
