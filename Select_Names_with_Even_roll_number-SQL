@@ -1,0 +1,19 @@
+CREATE DATABASE school;
+USE school;
+CREATE TABLE students (roll INT PRIMARY KEY, name VARCHAR(50), marks INT);
+
+INSERT INTO
+  students
+VALUES
+  (1, "anas", 96),
+  (2, "amir", 93),
+  (3, "shadab", 85),
+  (4, "farman", 78);
+
+SELECT name, roll 
+FROM students
+WHERE roll IN (
+  SELECT roll
+  FROM students
+  WHERE roll % 2 = 0
+ );
