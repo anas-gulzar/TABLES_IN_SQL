@@ -1,1 +1,19 @@
 
+CREATE DATABASE data;
+USE data;
+CREATE TABLE bank (
+  first_name VARCHAR(50), 
+  last_name VARCHAR(50),
+  account_id INT PRIMARY KEY,
+  balance INT
+);
+
+INSERT INTO bank VALUES
+("ilma", "gulzar", 101, 50000),
+("anas", "gulzar", 102, 70000),
+("gulzar", "ahmad", 103, 45000),
+("aliya", "gulzar", 104, 20000);
+
+SELECT * FROM bank
+  WHERE balance >= 50000
+  ORDER BY first_name ASC
